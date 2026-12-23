@@ -1,0 +1,7 @@
+[NODES]
+id,x,y
+1,0,0
+2,1,0
+[ELEMENTS]
+id,node1,node2
+1,1,99

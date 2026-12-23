@@ -1,4 +1,5 @@
 add_subdirectory(Common)
+add_subdirectory(Model)
 add_subdirectory(MainWindow)
 add_subdirectory(App)
 

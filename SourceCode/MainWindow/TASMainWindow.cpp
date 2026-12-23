@@ -5,6 +5,7 @@
 #include "MainWindow/ModulePlaceholderPage.h"
 #include "MainWindow/NewProjectDialog.h"
 #include "MainWindow/ProjectOverviewPage.h"
+#include "Model/ModelManagerPage.h"
 
 #include <QAction>
 #include <QCloseEvent>
@@ -145,6 +146,10 @@ namespace TAS
             item->setData(0, Qt::UserRole, key);
             m_moduleItems.insert(key, item);
         }
+
+        // 成员2：用正式模型管理页面替换占位页，页面内部直接复用 ProjectManager。
+        auto* modelPage = new ModelManagerPage(m_projectManager, m_pageStack);
+        registerModulePage(QString::fromLatin1(ModuleKeys::Model), modelPage);
 
         m_moduleDock = new QDockWidget(QStringLiteral("工程与模块"), this);
         m_moduleDock->setObjectName(QStringLiteral("projectDock"));

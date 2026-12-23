@@ -1,0 +1,26 @@
+********* Start testing of TASModelGuiTests *********
+Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+INFO   : TASModelGuiTests::initTestCase() entering
+PASS   : TASModelGuiTests::initTestCase()
+INFO   : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() entering
+PASS   : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder()
+INFO   : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() entering
+PASS   : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables()
+INFO   : TASModelGuiTests::csvImportUpdatesUiAndProject() entering
+PASS   : TASModelGuiTests::csvImportUpdatesUiAndProject()
+INFO   : TASModelGuiTests::gmshImportUpdatesUiAndProject() entering
+PASS   : TASModelGuiTests::gmshImportUpdatesUiAndProject()
+INFO   : TASModelGuiTests::failedImportKeepsPreviousGeometryAndShowsError() entering
+PASS   : TASModelGuiTests::failedImportKeepsPreviousGeometryAndShowsError()
+INFO   : TASModelGuiTests::manualEditingThroughPageUpdatesModelAndUi() entering
+PASS   : TASModelGuiTests::manualEditingThroughPageUpdatesModelAndUi()
+INFO   : TASModelGuiTests::selectionSynchronizesBetweenCanvasAndTables() entering
+PASS   : TASModelGuiTests::selectionSynchronizesBetweenCanvasAndTables()
+INFO   : TASModelGuiTests::zoomAndLabelControlsWork() entering
+PASS   : TASModelGuiTests::zoomAndLabelControlsWork()
+INFO   : TASModelGuiTests::captureEvidence() entering
+PASS   : TASModelGuiTests::captureEvidence()
+INFO   : TASModelGuiTests::cleanupTestCase() entering
+PASS   : TASModelGuiTests::cleanupTestCase()
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 686ms
+********* Finished testing of TASModelGuiTests *********

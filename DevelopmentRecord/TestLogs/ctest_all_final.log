@@ -1,0 +1,685 @@
+UpdateCTestConfiguration  from :C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/DartConfiguration.tcl
+Parse Config file:C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/DartConfiguration.tcl
+Test project C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: TASCoreTests
+
+1: Test command: C:\Users\asua\Documents\deepseek-harness\default-workspace\tas_member2_work\build-member2\bin\Release\TASCoreTests.exe
+1: Working Directory: C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/SourceCode/Tests
+1: Test timeout computed to be: 1500
+1: ********* Start testing of TASCoreTests *********
+1: Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+1: PASS   : TASCoreTests::initTestCase()
+1: PASS   : TASCoreTests::defaults()
+1: PASS   : TASCoreTests::roundTrip()
+1: PASS   : TASCoreTests::loadsBundledSample()
+1: PASS   : TASCoreTests::rejectsMalformedJson()
+1: PASS   : TASCoreTests::rejectsWrongFormat()
+1: PASS   : TASCoreTests::rejectsFutureVersion()
+1: PASS   : TASCoreTests::managerSaveAndReopen()
+1: PASS   : TASCoreTests::managerOpenMissingFileFails()
+1: PASS   : TASCoreTests::managerSaveWithoutPathFails()
+1: PASS   : TASCoreTests::cleanupTestCase()
+1: Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 13ms
+1: ********* Finished testing of TASCoreTests *********
+1/4 Test #1: TASCoreTests .....................   Passed    0.03 sec
+test 2
+    Start 2: TASGuiTests
+
+2: Test command: C:\Users\asua\Documents\deepseek-harness\default-workspace\tas_member2_work\build-member2\bin\Release\TASGuiTests.exe
+2: Working Directory: C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/SourceCode/Tests
+2: Environment variables:
+2:  QT_QPA_PLATFORM=offscreen
+2: Test timeout computed to be: 1500
+2: ********* Start testing of TASGuiTests *********
+2: Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+2: PASS   : TASGuiTests::initTestCase()
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::initialWindowState() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: PASS   : TASGuiTests::initialWindowState()
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: QWARN  : TASGuiTests::openProjectUpdatesUi() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+2: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+2: PASS   : TASGuiTests::openProjectUpdatesUi()
+2: PASS   : TASGuiTests::saveProjectUpdatesState()
+2: PASS   : TASGuiTests::replaceModulePage()
+2: PASS   : TASGuiTests::cleanupTestCase()
+2: Totals: 6 passed, 0 failed, 0 skipped, 0 blacklisted, 87ms
+2: ********* Finished testing of TASGuiTests *********
+2/4 Test #2: TASGuiTests ......................   Passed    0.11 sec
+test 3
+    Start 3: TASModelTests
+
+3: Test command: C:\Users\asua\Documents\deepseek-harness\default-workspace\tas_member2_work\build-member2\bin\Release\TASModelTests.exe
+3: Working Directory: C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/SourceCode/Tests
+3: Test timeout computed to be: 1500
+3: ********* Start testing of TASModelTests *********
+3: Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+3: PASS   : TASModelTests::initTestCase()
+3: PASS   : TASModelTests::csvImportSimple()
+3: PASS   : TASModelTests::csvImportCantilever()
+3: PASS   : TASModelTests::csvBomCrlfWhitespaceAccepted()
+3: PASS   : TASModelTests::csvEmptyRejected()
+3: PASS   : TASModelTests::csvBadColumnCountRejected()
+3: PASS   : TASModelTests::csvBadCoordinateRejected()
+3: PASS   : TASModelTests::csvDuplicateNodeRejected()
+3: PASS   : TASModelTests::csvUnknownNodeRejected()
+3: PASS   : TASModelTests::csvSelfLoopRejected()
+3: PASS   : TASModelTests::csvZeroLengthRejected()
+3: PASS   : TASModelTests::csvMissingSectionRejected()
+3: PASS   : TASModelTests::gmshImportSimple()
+3: PASS   : TASModelTests::gmshProjectionWarning()
+3: PASS   : TASModelTests::gmshUnsupportedVersionRejected()
+3: PASS   : TASModelTests::gmshBinaryRejected()
+3: PASS   : TASModelTests::gmshTriangleRejected()
+3: PASS   : TASModelTests::gmshMalformedRejected()
+3: PASS   : TASModelTests::importFileErrors()
+3: PASS   : TASModelTests::replaceGeometryPreservesEaAndClearsDependents()
+3: PASS   : TASModelTests::addAndUpdateNode()
+3: PASS   : TASModelTests::nodeRenameCascadesReferences()
+3: PASS   : TASModelTests::removeNodeBlockedWhenReferenced()
+3: PASS   : TASModelTests::elementCrudAndValidation()
+3: PASS   : TASModelTests::geometryAnalysisValid()
+3: PASS   : TASModelTests::geometryAnalysisDetectsDisconnectedAndIsolated()
+3: PASS   : TASModelTests::projectSaveReopenImportedGeometry()
+3: PASS   : TASModelTests::cleanupTestCase()
+3: Totals: 28 passed, 0 failed, 0 skipped, 0 blacklisted, 6ms
+3: ********* Finished testing of TASModelTests *********
+3/4 Test #3: TASModelTests ....................   Passed    0.02 sec
+test 4
+    Start 4: TASModelGuiTests
+
+4: Test command: C:\Users\asua\Documents\deepseek-harness\default-workspace\tas_member2_work\build-member2\bin\Release\TASModelGuiTests.exe
+4: Working Directory: C:/Users/asua/Documents/deepseek-harness/default-workspace/tas_member2_work/build-member2/SourceCode/Tests
+4: Environment variables:
+4:  QT_QPA_PLATFORM=offscreen
+4: Test timeout computed to be: 1500
+4: ********* Start testing of TASModelGuiTests *********
+4: Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+4: PASS   : TASModelGuiTests::initTestCase()
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: PASS   : TASModelGuiTests::modelPageIsRegisteredInsteadOfPlaceholder()
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: QWARN  : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables() QFontDatabase: Cannot find font directory C:/Qt/5.14.2/msvc2017_64/lib/fonts.
+4: Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+4: PASS   : TASModelGuiTests::sampleProjectPopulatesCanvasAndInfoTables()
+4: PASS   : TASModelGuiTests::csvImportUpdatesUiAndProject()
+4: PASS   : TASModelGuiTests::gmshImportUpdatesUiAndProject()
+4: PASS   : TASModelGuiTests::failedImportKeepsPreviousGeometryAndShowsError()
+4: PASS   : TASModelGuiTests::manualEditingThroughPageUpdatesModelAndUi()
+4: PASS   : TASModelGuiTests::selectionSynchronizesBetweenCanvasAndTables()
+4: PASS   : TASModelGuiTests::zoomAndLabelControlsWork()
+4: PASS   : TASModelGuiTests::captureEvidence()
+4: PASS   : TASModelGuiTests::cleanupTestCase()
+4: Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 341ms
+4: ********* Finished testing of TASModelGuiTests *********
+4/4 Test #4: TASModelGuiTests .................   Passed    0.36 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   0.53 sec

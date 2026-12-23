@@ -1,0 +1,10 @@
+********* Start testing of TASModelGuiTests *********
+Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+INFO   : TASModelGuiTests::initTestCase() entering
+PASS   : TASModelGuiTests::initTestCase()
+INFO   : TASModelGuiTests::captureEvidence() entering
+PASS   : TASModelGuiTests::captureEvidence()
+INFO   : TASModelGuiTests::cleanupTestCase() entering
+PASS   : TASModelGuiTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 2010ms
+********* Finished testing of TASModelGuiTests *********

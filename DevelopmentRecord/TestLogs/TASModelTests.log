@@ -1,0 +1,60 @@
+********* Start testing of TASModelTests *********
+Config: Using QtTest library 5.14.2, Qt 5.14.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2017)
+INFO   : TASModelTests::initTestCase() entering
+PASS   : TASModelTests::initTestCase()
+INFO   : TASModelTests::csvImportSimple() entering
+PASS   : TASModelTests::csvImportSimple()
+INFO   : TASModelTests::csvImportCantilever() entering
+PASS   : TASModelTests::csvImportCantilever()
+INFO   : TASModelTests::csvBomCrlfWhitespaceAccepted() entering
+PASS   : TASModelTests::csvBomCrlfWhitespaceAccepted()
+INFO   : TASModelTests::csvEmptyRejected() entering
+PASS   : TASModelTests::csvEmptyRejected()
+INFO   : TASModelTests::csvBadColumnCountRejected() entering
+PASS   : TASModelTests::csvBadColumnCountRejected()
+INFO   : TASModelTests::csvBadCoordinateRejected() entering
+PASS   : TASModelTests::csvBadCoordinateRejected()
+INFO   : TASModelTests::csvDuplicateNodeRejected() entering
+PASS   : TASModelTests::csvDuplicateNodeRejected()
+INFO   : TASModelTests::csvUnknownNodeRejected() entering
+PASS   : TASModelTests::csvUnknownNodeRejected()
+INFO   : TASModelTests::csvSelfLoopRejected() entering
+PASS   : TASModelTests::csvSelfLoopRejected()
+INFO   : TASModelTests::csvZeroLengthRejected() entering
+PASS   : TASModelTests::csvZeroLengthRejected()
+INFO   : TASModelTests::csvMissingSectionRejected() entering
+PASS   : TASModelTests::csvMissingSectionRejected()
+INFO   : TASModelTests::gmshImportSimple() entering
+PASS   : TASModelTests::gmshImportSimple()
+INFO   : TASModelTests::gmshProjectionWarning() entering
+PASS   : TASModelTests::gmshProjectionWarning()
+INFO   : TASModelTests::gmshUnsupportedVersionRejected() entering
+PASS   : TASModelTests::gmshUnsupportedVersionRejected()
+INFO   : TASModelTests::gmshBinaryRejected() entering
+PASS   : TASModelTests::gmshBinaryRejected()
+INFO   : TASModelTests::gmshTriangleRejected() entering
+PASS   : TASModelTests::gmshTriangleRejected()
+INFO   : TASModelTests::gmshMalformedRejected() entering
+PASS   : TASModelTests::gmshMalformedRejected()
+INFO   : TASModelTests::importFileErrors() entering
+PASS   : TASModelTests::importFileErrors()
+INFO   : TASModelTests::replaceGeometryPreservesEaAndClearsDependents() entering
+PASS   : TASModelTests::replaceGeometryPreservesEaAndClearsDependents()
+INFO   : TASModelTests::addAndUpdateNode() entering
+PASS   : TASModelTests::addAndUpdateNode()
+INFO   : TASModelTests::nodeRenameCascadesReferences() entering
+PASS   : TASModelTests::nodeRenameCascadesReferences()
+INFO   : TASModelTests::removeNodeBlockedWhenReferenced() entering
+PASS   : TASModelTests::removeNodeBlockedWhenReferenced()
+INFO   : TASModelTests::elementCrudAndValidation() entering
+PASS   : TASModelTests::elementCrudAndValidation()
+INFO   : TASModelTests::geometryAnalysisValid() entering
+PASS   : TASModelTests::geometryAnalysisValid()
+INFO   : TASModelTests::geometryAnalysisDetectsDisconnectedAndIsolated() entering
+PASS   : TASModelTests::geometryAnalysisDetectsDisconnectedAndIsolated()
+INFO   : TASModelTests::projectSaveReopenImportedGeometry() entering
+PASS   : TASModelTests::projectSaveReopenImportedGeometry()
+INFO   : TASModelTests::cleanupTestCase() entering
+PASS   : TASModelTests::cleanupTestCase()
+Totals: 28 passed, 0 failed, 0 skipped, 0 blacklisted, 7ms
+********* Finished testing of TASModelTests *********
