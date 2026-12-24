@@ -1,12 +1,14 @@
 #include <QtTest>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 
 #include <cmath>
+#include <limits>
 
 #include "Common/ProjectManager.h"
 #include "Common/TASProject.h"
@@ -69,6 +71,8 @@ class TASCoreTests : public QObject
 private slots:
     void defaults();
     void roundTrip();
+    void optionalPoissonCompatibility();
+    void rejectsInvalidPoisson();
     void loadsBundledSample();
     void rejectsMalformedJson();
     void rejectsWrongFormat();
@@ -173,6 +177,98 @@ void TASCoreTests::roundTrip()
     QVERIFY(fuzzyEqual(loaded.elementResults[1].axialForce, source.elementResults[1].axialForce));
 }
 
+void TASCoreTests::optionalPoissonCompatibility()
+{
+    TAS::TASProject project = makeSampleProject();
+    const auto plain = project.toJson();
+    for (const auto& value : plain.value("elements").toArray())
+        QVERIFY(!value.toObject().contains("nu"));
+
+    // 按团队约定，nu 是 v1/v2 的可选附加字段，不单独提升 version。
+    project.elements[0].nu = 0.3;
+    project.elements[1].nu = 0.0;
+    const auto json = project.toJson();
+    QCOMPARE(json.value("version").toInt(), 1);
+    const auto encoded = json.value("elements").toArray();
+    QCOMPARE(encoded[0].toObject().value("nu").toDouble(), 0.3);
+    QVERIFY(encoded[1].toObject().contains("nu"));
+    QCOMPARE(encoded[1].toObject().value("nu").toDouble(), 0.0);
+    QVERIFY(!encoded[2].toObject().contains("nu"));
+
+    TAS::TASProject loaded;
+    QString error;
+    QVERIFY2(TAS::TASProject::fromJson(json, loaded, &error), qPrintable(error));
+    QVERIFY(loaded.elements[0].nu.has_value());
+    QVERIFY(loaded.elements[1].nu.has_value());
+    QVERIFY(!loaded.elements[2].nu.has_value());
+    QCOMPARE(*loaded.elements[0].nu, 0.3);
+    QCOMPARE(*loaded.elements[1].nu, 0.0);
+
+    // 旧工程没有 nu 字段：全部保持未设置。
+    TAS::TASProject legacy;
+    QVERIFY2(TAS::TASProject::fromJson(plain, legacy, &error), qPrintable(error));
+    for (const auto& element : legacy.elements)
+        QVERIFY(!element.nu.has_value());
+
+    // 旧独立编辑器在 v1 工程里写出的 nu 也可由公共模型读取，并仍按 v1 保存。
+    TAS::TASProject fromOldEditor;
+    QVERIFY2(TAS::TASProject::fromJson(json, fromOldEditor, &error), qPrintable(error));
+    QCOMPARE(fromOldEditor.toJson().value("version").toInt(), 1);
+    QVERIFY(fromOldEditor.toJson().value("elements").toArray()[0].toObject().contains("nu"));
+
+    // v2（多工况）与 nu 同时存在时保持 v2，工况元数据和 nu 都往返。
+    project.activeLoadCaseName = QStringLiteral("wind");
+    project.inactiveLoadCases = {{QStringLiteral("service"), {{3, -8.0, 0.0}}}};
+    const auto multi = project.toJson();
+    QCOMPARE(multi.value("version").toInt(), 2);
+    TAS::TASProject multiLoaded;
+    QVERIFY2(TAS::TASProject::fromJson(multi, multiLoaded, &error), qPrintable(error));
+    QCOMPARE(multiLoaded.activeLoadCaseName, QStringLiteral("wind"));
+    QCOMPARE(multiLoaded.inactiveLoadCases.size(), 1);
+    QVERIFY(multiLoaded.elements[0].nu.has_value());
+    QCOMPARE(*multiLoaded.elements[0].nu, 0.3);
+    QVERIFY(multiLoaded.elements[1].nu.has_value());
+    QCOMPARE(*multiLoaded.elements[1].nu, 0.0);
+}
+
+void TASCoreTests::rejectsInvalidPoisson()
+{
+    TAS::TASProject project = makeSampleProject();
+    project.elements[0].nu = 0.3;
+    const auto root = project.toJson();
+
+    QVector<QJsonValue> invalid;
+    invalid << QJsonValue(QStringLiteral("0.3")) << QJsonValue(true)
+            << QJsonValue(QJsonValue::Null) << QJsonValue(QJsonArray{0.3})
+            << QJsonValue(std::numeric_limits<double>::infinity());
+    for (const auto& bad : invalid)
+    {
+        auto broken = root;
+        auto elements = broken.value("elements").toArray();
+        auto first = elements[0].toObject();
+        first.insert(QStringLiteral("nu"), bad);
+        elements[0] = first;
+        broken.insert(QStringLiteral("elements"), elements);
+        TAS::TASProject out;
+        QString error;
+        QVERIFY(!TAS::TASProject::fromJson(broken, out, &error));
+        QVERIFY2(error.contains(QStringLiteral("elements[0].nu")), qPrintable(error));
+    }
+
+    // 读取只做类型/有限性检查；历史越界值保留，由材料页或求解前校验拦截。
+    auto stored = root;
+    auto elements = stored.value("elements").toArray();
+    auto first = elements[0].toObject();
+    first.insert(QStringLiteral("nu"), 0.5);
+    elements[0] = first;
+    stored.insert(QStringLiteral("elements"), elements);
+    TAS::TASProject out;
+    QString error;
+    QVERIFY2(TAS::TASProject::fromJson(stored, out, &error), qPrintable(error));
+    QVERIFY(out.elements[0].nu.has_value());
+    QCOMPARE(*out.elements[0].nu, 0.5);
+}
+
 void TASCoreTests::loadsBundledSample()
 {
     const QString path = QString::fromUtf8(TAS_SAMPLE_DIR) +
@@ -194,6 +290,7 @@ void TASCoreTests::loadsBundledSample()
     QCOMPARE(project.nodes[2].y, 3.0);
     QVERIFY(fuzzyEqual(project.elements[0].E, 2.0e11));
     QVERIFY(fuzzyEqual(project.elements[0].A, 0.001));
+    QVERIFY(!project.elements[0].nu.has_value());
     QVERIFY(fuzzyEqual(project.loads[0].fy, -10000.0));
     QVERIFY(project.boundaryConditions[0].fixX);
     QVERIFY(project.boundaryConditions[0].fixY);

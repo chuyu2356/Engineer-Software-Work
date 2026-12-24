@@ -5,8 +5,13 @@
 #endif
 
 #include <QtTest>
+#include <QCheckBox>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
@@ -201,6 +206,190 @@ private slots:
         QVERIFY(!manager->project().elements.at(0).nu.has_value());
         QCOMPARE(elements->item(0, 4)->text(), QString("未设置"));
         QVERIFY(!manager->project().toJson()["elements"].toArray()[0].toObject().contains("nu"));
+    }
+
+    void embeddedZeroSurvivesReopen()
+    {
+        elements->selectRow(1);
+        edit("editMaterial", [](QDialog* dialog) {
+            auto* ratio = dialog->findChild<QLineEdit*>("poisson");
+            QVERIFY(ratio->isEnabled());
+            ratio->setText("0");
+            confirm(dialog);
+            QVERIFY(!dialog->isVisible());
+        });
+        auto& project = manager->project();
+        QVERIFY(project.elements.at(1).nu.has_value());
+        QCOMPARE(*project.elements.at(1).nu, 0.0);
+        QVERIFY(!project.elements.at(0).nu.has_value());
+        QVERIFY(!project.elements.at(2).nu.has_value());
+        QCOMPARE(elements->item(1, 4)->text(), QString("0"));
+        QCOMPARE(elements->item(0, 4)->text(), QString("未设置"));
+
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto file = dir.filePath("explicit-zero-nu.tasproj");
+        QVERIFY(window->saveProjectAsFile(file));
+        TAS::TASProject disk;
+        QString error;
+        QVERIFY2(TAS::TASProject::load(file, disk, &error), qPrintable(error));
+        QVERIFY(disk.elements.at(1).nu.has_value());
+        QCOMPARE(*disk.elements.at(1).nu, 0.0);
+        QVERIFY(!disk.elements.at(0).nu.has_value());
+        QFile saved(file);
+        QVERIFY(saved.open(QIODevice::ReadOnly));
+        const auto root = QJsonDocument::fromJson(saved.readAll()).object();
+        QVERIFY(root.value("elements").toArray()[1].toObject().contains("nu"));
+        QCOMPARE(root.value("elements").toArray()[1].toObject().value("nu").toDouble(), 0.0);
+        QVERIFY(!root.value("elements").toArray()[0].toObject().contains("nu"));
+        QCOMPARE(root.value("version").toInt(), 1);
+
+        QVERIFY(window->openProjectFile(sample));
+        QVERIFY(!manager->project().elements.at(1).nu.has_value());
+        QVERIFY(window->openProjectFile(file));
+        QVERIFY(manager->project().elements.at(1).nu.has_value());
+        QCOMPARE(*manager->project().elements.at(1).nu, 0.0);
+        QVERIFY(!manager->project().elements.at(0).nu.has_value());
+        QCOMPARE(elements->item(1, 4)->text(), QString("0"));
+    }
+
+    void embeddedPoissonMixedFields()
+    {
+        auto& project = manager->mutableProject();
+        project.elements[0].nu = 0.2;
+        manager->markModified(false);
+        QCOMPARE(elements->item(0, 4)->text(), QString("0.2"));
+        QCOMPARE(elements->item(1, 4)->text(), QString("未设置"));
+
+        elements->selectAll();
+        edit("editMaterial", [](QDialog* dialog) {
+            auto* ratio = dialog->findChild<QLineEdit*>("poisson");
+            auto* clear = dialog->findChild<QCheckBox*>("clearPoisson");
+            QVERIFY(ratio->isEnabled());
+            QVERIFY(ratio->text().isEmpty());
+            QVERIFY(ratio->placeholderText().contains("多个值"));
+            QVERIFY(clear && !clear->isChecked());
+            dialog->findChild<QLineEdit*>("area")->setText("0.0015");
+            confirm(dialog);
+        });
+        // 混合值留空保留各杆原值。
+        QCOMPARE(project.elements.at(0).A, 0.0015);
+        QVERIFY(project.elements.at(0).nu.has_value());
+        QCOMPARE(*project.elements.at(0).nu, 0.2);
+        QVERIFY(!project.elements.at(1).nu.has_value());
+        QVERIFY(!project.elements.at(2).nu.has_value());
+
+        // 混合时填写统一值可批量设置。
+        elements->selectAll();
+        edit("editMaterial", [](QDialog* dialog) {
+            dialog->findChild<QLineEdit*>("poisson")->setText("0.33");
+            confirm(dialog);
+        });
+        for (const auto& e : project.elements)
+        {
+            QVERIFY(e.nu.has_value());
+            QCOMPARE(*e.nu, 0.33);
+        }
+
+        // 单杆清空后回到未设置。
+        elements->selectRow(0);
+        edit("editMaterial", [](QDialog* dialog) {
+            auto* ratio = dialog->findChild<QLineEdit*>("poisson");
+            QCOMPARE(ratio->text(), QString("0.33"));
+            ratio->clear();
+            confirm(dialog);
+        });
+        QVERIFY(!project.elements.at(0).nu.has_value());
+        QCOMPARE(elements->item(0, 4)->text(), QString("未设置"));
+        QVERIFY(project.elements.at(1).nu.has_value());
+
+        // 混合状态勾选清除后所有所选杆件的 nu 都被移除。
+        elements->selectAll();
+        edit("editMaterial", [](QDialog* dialog) {
+            auto* ratio = dialog->findChild<QLineEdit*>("poisson");
+            auto* clear = dialog->findChild<QCheckBox*>("clearPoisson");
+            QVERIFY(clear);
+            clear->setChecked(true);
+            QVERIFY(!ratio->isEnabled());
+            confirm(dialog);
+        });
+        for (const auto& e : project.elements)
+            QVERIFY(!e.nu.has_value());
+        QCOMPARE(elements->item(0, 4)->text(), QString("未设置"));
+    }
+
+    void embeddedStoredInvalidPoissonIsFlagged()
+    {
+        auto& project = manager->mutableProject();
+        project.elements[0].nu = 0.5;
+        manager->markModified(false);
+        QCOMPARE(elements->item(0, 5)->text(), QString("ν 无效"));
+        elements->selectRow(0);
+        edit("editMaterial", [](QDialog* dialog) {
+            auto* ratio = dialog->findChild<QLineEdit*>("poisson");
+            QCOMPARE(ratio->text(), QString("0.5"));
+            confirm(dialog);
+            QVERIFY(dialog->isVisible());
+            QVERIFY(dialog->findChild<QLabel*>("parameterError")->text().contains("泊松比"));
+        });
+        QVERIFY(project.elements.at(0).nu.has_value());
+        QCOMPARE(*project.elements.at(0).nu, 0.5);
+        QVERIFY(!manager->isModified());
+        elements->selectRow(0);
+        edit("editMaterial", [](QDialog* dialog) {
+            dialog->findChild<QLineEdit*>("poisson")->setText("0.25");
+            confirm(dialog);
+            QVERIFY(!dialog->isVisible());
+        });
+        QVERIFY(project.elements.at(0).nu.has_value());
+        QCOMPARE(*project.elements.at(0).nu, 0.25);
+        QCOMPARE(elements->item(0, 5)->text(), QString("有效"));
+        QVERIFY(manager->isModified());
+    }
+
+    void legacyStandalonePoissonIsReadable()
+    {
+        QFile input(sample);
+        QVERIFY(input.open(QIODevice::ReadOnly));
+        QJsonParseError parse;
+        auto root = QJsonDocument::fromJson(input.readAll(), &parse).object();
+        QCOMPARE(parse.error, QJsonParseError::NoError);
+        QCOMPARE(root.value("version").toInt(), 1);
+        auto elementsJson = root.value("elements").toArray();
+        auto first = elementsJson[0].toObject();
+        first.insert("nu", 0.31);
+        elementsJson[0] = first;
+        auto second = elementsJson[1].toObject();
+        second.insert("nu", 0.0);
+        elementsJson[1] = second;
+        root.insert("elements", elementsJson);
+
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto file = dir.filePath("legacy-standalone.tasproj");
+        QFile output(file);
+        QVERIFY(output.open(QIODevice::WriteOnly));
+        output.write(QJsonDocument(root).toJson());
+        output.close();
+
+        QVERIFY(window->openProjectFile(file));
+        QCOMPARE(elements->item(0, 4)->text(), QString("0.31"));
+        QCOMPARE(elements->item(1, 4)->text(), QString("0"));
+        QCOMPARE(elements->item(2, 4)->text(), QString("未设置"));
+        QVERIFY(manager->project().elements.at(1).nu.has_value());
+        QCOMPARE(*manager->project().elements.at(1).nu, 0.0);
+
+        const auto savedFile = dir.filePath("legacy-standalone-resaved.tasproj");
+        QVERIFY(window->saveProjectAsFile(savedFile));
+        TAS::TASProject saved;
+        QVERIFY(TAS::TASProject::load(savedFile, saved));
+        QVERIFY(saved.elements.at(0).nu.has_value());
+        QCOMPARE(*saved.elements.at(0).nu, 0.31);
+        QVERIFY(saved.elements.at(1).nu.has_value());
+        QCOMPARE(*saved.elements.at(1).nu, 0.0);
+        QVERIFY(!saved.elements.at(2).nu.has_value());
+        // 按最新团队约定，nu 是 v1/v2 的可选附加字段，旧编辑器 v1 文件另存仍为 v1。
+        QCOMPARE(saved.toJson().value("version").toInt(), 1);
     }
 
     void invalidBatchPreservesResults()

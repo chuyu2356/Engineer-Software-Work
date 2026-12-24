@@ -75,13 +75,13 @@
 - `SourceCode/Parameter` + `SourceCode/Tests/MaterialTests.cpp`：
   - 独立程序 `TASMember3` 可打开 `.tasproj`，编辑杆件 E/A、可选泊松比 `nu` 和节点坐标；
   - `ParameterDocument` 独立读写工程并保留原工程版本、荷载工况、约束、求解设置及未知字段；
-  - 成员3记录包含 39 项业务用例；成员1用独立工程验证构建成功，`MaterialTests` 41 passed、0 failed（含框架计数），独立工程 CTest 1/1 通过；
+  - 成员3记录包含 40 项业务用例（含 V2.0 后补充回归）；`MaterialTests` 当前 42 passed、0 failed（含框架计数）；独立工程 CTest 1/1 与 `MaterialTests` 41 passed 为成员1此前验证结果；
   - 文档与证据：[成员3工作记录](DevelopmentRecord/成员3_工作记录.md)、[成员3参数边界值测试记录](Documents/Tests/成员3_参数边界值测试记录.md)、`Documents/Images/M3_*.png`。
 - PR #8 接入准备与 B-04 正式接线（已合入主工程）：
   - `MaterialModule.h` 提供 `TAS::installMaterialPage(MainWindow&)`；
   - `MaterialPage` 新增嵌入模式 `MaterialPage(ProjectManager&, QWidget*)`，直接复用主窗口工程；
   - 成员1完成 B-04：根 `SourceCode/CMakeLists.txt` 加入 `add_subdirectory(Parameter)`，`TASApp` 链接 `TASParameter`，`TASModuleInstaller::installModulePages()` 调用 `installMaterialPage(*window)`；
-  - `MaterialTests`（39 项业务用例）与 `MaterialIntegrationTests`（6 项业务用例，包含嵌入模式泊松比编辑/清空和求解输入 E/A/ν 验证）已进入主工程 CTest；
+  - `MaterialTests`（40 项业务用例，含显式 0 ν 回归）与 `MaterialIntegrationTests`（10 项业务用例，包含嵌入模式泊松比编辑/清空、混合值、越界历史值和求解输入 E/A/ν 验证）已进入主工程 CTest；
   - 公共 `Element` 通过 `std::optional<double> nu` 保存可选泊松比；`TASProject` 缺省时不写 `nu`，显式 0 会保留，旧工程无 `nu` 时可正常读取；嵌入模式与独立编辑器均可编辑/清空泊松比；
   - 求解器 `/MAT/LAW1` 使用 `nu`（缺省值 0.3 保持旧工程与标准算例兼容），材料分组按 `(E, nu)` 进行。
 - **当前集成边界**：成员3范围已全部接入主工程，主工程 CTest **12/12**；旧工程兼容通过 `nu` 缺省/显式 0/无效值测试；后续进入 V1.0 正式测试与评审。
@@ -302,9 +302,9 @@ TASQualityTests           Passed
 100% tests passed out of 12
 ```
 
-- `MaterialTests`：成员3材料/截面独立用例，39 项业务用例通过（QTest 41 passed）；已纳入主工程 CTest；
-- `MaterialIntegrationTests`：6 项业务用例通过（QTest 8 passed），覆盖共享工程编辑、外部刷新、泊松比编辑与清空、非法批改、工程切换和求解输入 E/A/ν 验证；
-- `TASCoreTests`：9 个测试方法（QTest 统计 11 passed）；
+- `MaterialTests`：成员3材料/截面独立用例，40 项业务用例通过（QTest 42 passed，含成员3 V2.0 后补充回归）；已纳入主工程 CTest；
+- `MaterialIntegrationTests`：10 项业务用例通过（QTest 12 passed），覆盖共享工程编辑、外部刷新、泊松比编辑/清空、显式 0 与未设置区分、混合值、旧独立编辑器 ν 文件、越界历史值、非法批改、工程切换和求解输入 E/A/ν 验证；
+- `TASCoreTests`：11 个测试方法（QTest 统计 13 passed），含 nu 可选字段、显式 0、旧工程和非法类型回归；
 - `TASGuiTests`：4 个测试方法（QTest 统计 6 passed）；本次增加页面切换可见性回归断言；
 - `TASResultTests`：QTest 统计 20 passed、0 failed、1 skipped；跳过项为仅在设置 `TAS_SHOT_DIR` 时运行的文档截图用例；成员6的测试记录另含 1 项应用集成冒烟与 V-001 理论解校核；
 - `TASModelTests` / `TASModelGuiTests`：成员2记录为 26 个核心测试方法（QTest 统计 28 passed）与 8 个界面/集成方法（QTest 统计 11 passed），覆盖 CSV/Gmsh 导入、非法输入、编辑、保存往返、显示与界面集成；
@@ -313,7 +313,7 @@ TASQualityTests           Passed
 - `TASLoadGuiTests`：1 个 GUI 测试方法，覆盖 LoadPage/BoundaryPage 操作与状态刷新；
 - `TASSolverTests`：成员7集成记录默认 17 passed、2 skipped；公共 `nu` 接入后 `/MAT/LAW1` 按 `(E,nu)` 分组、缺省 0.3 兼容旧工程；成员1用本机 OpenRadioss 实跑 `realSolverIfAvailable`，**3 passed、0 failed**（含 init/cleanup），m-N-Pa 与 mm-N-MPa 两套算例均通过并写出 `SOLVER_RUN_OK` 结构化日志；
 - `TASQualityTests`：21 个功能测试方法（QTest 统计 23 passed），成员1在合并 PR #7 后的 FastCAE/MSVC 环境复验通过；
-- 以上 12/12 为成员1在完成 B-04 接线与公共 `nu` 支持后、FastCAE 模式 Release 构建中的实际执行结果；成员2/4/6/7的模块级记录与成员5的纯 Qt 记录见对应文档。
+- 成员1的 12/12 为完成 B-04 与公共 `nu` 支持后、FastCAE 模式 Release 构建中的实际执行结果；成员3于同日 V2.0 后补充 7 个 nu 边界与旧工程回归方法，在纯 Qt Release（MSVC 19.44 + Qt 5.15.2，`TAS_ENABLE_FASTCAE=OFF`）重新构建并全量复测 **12/12**：`MaterialTests` 42 passed、`MaterialIntegrationTests` 12 passed、`TASCoreTests` 13 passed，日志见 `DevelopmentRecord/TestLogs/member3_nu_regression_*.log`。成员2/4/6/7的模块级记录与成员5的纯 Qt 记录见对应文档。
 
 ### 成员7基础库验证（历史记录：2026-12-23，纯 Qt Release）
 

@@ -343,6 +343,35 @@ private slots:
         QVERIFY(!document.poisson(0) && !document.poisson(1));
     }
 
+    void zeroPoissonRoundTrip()
+    {
+        table->selectAll();
+        submit("2.0e5", "10", "0");
+        const auto json = document.toJson();
+        QCOMPARE(json["version"].toInt(), 1);
+        for (const auto& value : json["elements"].toArray())
+        {
+            QVERIFY(value.toObject().contains("nu"));
+            QCOMPARE(value.toObject().value("nu").toDouble(), 0.0);
+        }
+        QTemporaryDir dir;
+        QVERIFY(dir.isValid());
+        const auto path = dir.filePath("zero-nu.tasproj");
+        QVERIFY(document.saveProjectAsFile(path));
+        QVERIFY(document.openProjectFile(path));
+        for (int row = 0; row < table->rowCount(); ++row)
+        {
+            QVERIFY(document.poisson(row).has_value());
+            QCOMPARE(*document.poisson(row), 0.0);
+        }
+        TAS::TASProject shared;
+        QVERIFY(TAS::TASProject::load(path, shared));
+        QCOMPARE(shared.elements.size(), 2);
+        QVERIFY(shared.elements.at(0).nu.has_value() && shared.elements.at(1).nu.has_value());
+        QCOMPARE(*shared.elements.at(0).nu, 0.0);
+        QCOMPARE(*shared.elements.at(1).nu, 0.0);
+    }
+
     void badStoredPoisson()
     {
         const auto& p = manager->project();

@@ -1,0 +1,30 @@
+Internal ctest changing into directory: D:/deepseek-harness/default-workspace/esw_build
+Test project D:/deepseek-harness/default-workspace/esw_build
+      Start  1: MaterialTests
+ 1/12 Test  #1: MaterialTests ....................   Passed    0.13 sec
+      Start  2: MaterialIntegrationTests
+ 2/12 Test  #2: MaterialIntegrationTests .........   Passed    0.17 sec
+      Start  3: TASCoreTests
+ 3/12 Test  #3: TASCoreTests .....................   Passed    0.04 sec
+      Start  4: TASGuiTests
+ 4/12 Test  #4: TASGuiTests ......................   Passed    0.10 sec
+      Start  5: TASResultTests
+ 5/12 Test  #5: TASResultTests ...................   Passed    0.14 sec
+      Start  6: TASModelTests
+ 6/12 Test  #6: TASModelTests ....................   Passed    0.04 sec
+      Start  7: TASModelGuiTests
+ 7/12 Test  #7: TASModelGuiTests .................   Passed    0.45 sec
+      Start  8: TASLoadMathTests
+ 8/12 Test  #8: TASLoadMathTests .................   Passed    0.03 sec
+      Start  9: TASLoadTests
+ 9/12 Test  #9: TASLoadTests .....................   Passed    0.05 sec
+      Start 10: TASLoadGuiTests
+10/12 Test #10: TASLoadGuiTests ..................   Passed    0.07 sec
+      Start 11: TASSolverTests
+11/12 Test #11: TASSolverTests ...................   Passed    1.99 sec
+      Start 12: TASQualityTests
+12/12 Test #12: TASQualityTests ..................   Passed    0.04 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =   3.26 sec

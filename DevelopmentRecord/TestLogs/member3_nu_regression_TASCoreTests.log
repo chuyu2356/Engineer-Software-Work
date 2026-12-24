@@ -1,0 +1,17 @@
+********* Start testing of TASCoreTests *********
+Config: Using QtTest library 5.15.2, Qt 5.15.2 (x86_64-little_endian-llp64 shared (dynamic) release build; by MSVC 2019), windows 10
+PASS   : TASCoreTests::initTestCase()
+PASS   : TASCoreTests::defaults()
+PASS   : TASCoreTests::roundTrip()
+PASS   : TASCoreTests::optionalPoissonCompatibility()
+PASS   : TASCoreTests::rejectsInvalidPoisson()
+PASS   : TASCoreTests::loadsBundledSample()
+PASS   : TASCoreTests::rejectsMalformedJson()
+PASS   : TASCoreTests::rejectsWrongFormat()
+PASS   : TASCoreTests::rejectsFutureVersion()
+PASS   : TASCoreTests::managerSaveAndReopen()
+PASS   : TASCoreTests::managerOpenMissingFileFails()
+PASS   : TASCoreTests::managerSaveWithoutPathFails()
+PASS   : TASCoreTests::cleanupTestCase()
+Totals: 13 passed, 0 failed, 0 skipped, 0 blacklisted, 16ms
+********* Finished testing of TASCoreTests *********
