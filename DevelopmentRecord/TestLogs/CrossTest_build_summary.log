@@ -1,7 +1,0 @@
-﻿source_commit=f69affa
-build_steps=108
-warnings=0
-errors=0
-ctest=12/12 passed
-real_solver=3 passed, 0 failed, 0 skipped
-gui_smoke=alive_and_responding_after_4s
