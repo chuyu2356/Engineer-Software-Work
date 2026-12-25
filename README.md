@@ -98,6 +98,9 @@ dist\TAS\TASApp.exe Models\sample_three_bar_truss.tasproj
 | [V1.0 发布说明](Version_V1.0/README.md) | V1.0 范围、验证基线和已知问题 |
 | [V2.0 最终发布说明](Version_V2.0/README.md) | `v2.0`初始版本、`v2.0.1`最终维护标签、发布后修复和最终回归 |
 | [组间交叉测试记录](Documents/Tests/组间交叉测试记录.md) | 4组测试，覆盖重建、自动测试、应用启动、真实求解和数值复核 |
+| [软件评审报告](Documents/Reviews/02_软件评审报告.md) | 评审目的、对象、参加角色、检查项、R-001～R-006问题整改与最终结论 |
+| [软件测试报告](Documents/Tests/03_软件测试报告.md) | V2.0.1测试范围、环境、T-001～T-024用例、工程计算、交叉测试与缺陷统计 |
+| [软件质量改进报告](Documents/Quality/04_软件质量改进报告.md) | V1.0→V2.0.1问题原因、改进过程、回归结果和质量指标对比 |
 
 ## 📄 许可证
 
