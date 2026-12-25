@@ -460,6 +460,7 @@ namespace TAS
         if (!ResultFileIO::importInto(filePath, project, error))
             return false;
 
+        // 导入结果也算改了工程，标一下让主窗口记得提示保存。
         m_projectManager->markModified();
         refresh();
         setHint(QStringLiteral("已导入结果文件：%1").arg(filePath));

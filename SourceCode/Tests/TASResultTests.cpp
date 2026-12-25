@@ -22,7 +22,7 @@
 
 namespace
 {
-    /** 三杆三角桁架理论解（节点法 + 位移法手算，见成员6工作记录）。 */
+    // 三杆桁架手算值，推导见工作记录 §4。软件显示和这些数对不上就说明后处理有问题。
     constexpr double kTheoryUxNode2 = 6.6667e-5;
     constexpr double kTheoryUxNode3 = 3.3333e-5;
     constexpr double kTheoryUyNode3 = -1.5243e-4;
@@ -65,7 +65,6 @@ class TASResultTests : public QObject
 {
     Q_OBJECT
 private slots:
-    // 结果分析
     void emptyProjectHasNoResults();
     void summaryMatchesTheory();
     void summaryCountsMissingResults();
@@ -74,7 +73,6 @@ private slots:
     void validateDetectsUnknownAndDuplicateIds();
     void validateDetectsNonFiniteValues();
 
-    // 结果文件
     void csvExportContainsBothSections();
     void csvExportRequiresResults();
     void jsonRoundTripPreservesValues();
@@ -82,7 +80,6 @@ private slots:
     void importRejectsWrongFormat();
     void sampleResultFileImportsIntoDraftProject();
 
-    // 界面
     void pageShowsResultsFromProject();
     void pageShowsEmptyState();
     void pageImportMarksProjectModified();
@@ -105,7 +102,6 @@ void TASResultTests::emptyProjectHasNoResults()
     QCOMPARE(problems.size(), 1);
     QVERIFY(problems.first().contains(QStringLiteral("没有任何计算结果")));
 
-    // 无结果时默认放大系数为 1，不产生无意义的缩放。
     QCOMPARE(TAS::ResultAnalyzer::suggestScale(project), 1.0);
 }
 
@@ -121,11 +117,10 @@ void TASResultTests::summaryMatchesTheory()
     QCOMPARE(summary.missingNodeResultCount, 0);
     QCOMPARE(summary.missingElementResultCount, 0);
 
-    // 最大合位移出现在节点 3，与位移法手算 1.5603e-4 m 一致。
     QCOMPARE(summary.maxDisplacementNode, 3);
     QVERIFY(std::fabs(summary.maxDisplacement - kTheoryMaxDisplacement) < 1e-6);
 
-    // 轴力符号约定：受拉为正、受压为负。
+    // 轴力符号跟 TASDataTypes 一致：拉为正、压为负，所以最大值是杆1、最小值是杆2。
     QCOMPARE(summary.maxTensionElement, 1);
     QVERIFY(std::fabs(summary.maxTension - kTheoryForceElement1) < 0.5);
     QCOMPARE(summary.maxCompressionElement, 2);
@@ -139,7 +134,7 @@ void TASResultTests::summaryMatchesTheory()
 void TASResultTests::summaryCountsMissingResults()
 {
     TAS::TASProject project = makeSmallProject();
-    project.nodes.append({3, 8.0, 0.0}); // 模型新增节点但未给结果
+    project.nodes.append({3, 8.0, 0.0});
 
     const TAS::ResultSummary summary = TAS::ResultAnalyzer::summarize(project);
     QCOMPARE(summary.missingNodeResultCount, 1);
@@ -157,7 +152,6 @@ void TASResultTests::suggestScaleKeepsDeformationVisible()
     const double scale = TAS::ResultAnalyzer::suggestScale(project);
     QVERIFY(scale > 1.0);
 
-    // 放大后最大位移应落在模型对角线的 2%~25% 之间（1/2/5 取整会带来偏差）。
     const double diagonal = std::sqrt(4.0 * 4.0 + 3.0 * 3.0);
     const TAS::ResultSummary summary = TAS::ResultAnalyzer::summarize(project);
     const double ratio = scale * summary.maxDisplacement / diagonal;
@@ -184,8 +178,8 @@ void TASResultTests::displacedGeometryAppliesScale()
 void TASResultTests::validateDetectsUnknownAndDuplicateIds()
 {
     TAS::TASProject project = makeSmallProject();
-    project.nodeResults.append({99, 0.0, 0.0});   // 模型中不存在的节点
-    project.elementResults.append({1, 100.0});    // 重复杆件结果
+    project.nodeResults.append({99, 0.0, 0.0});
+    project.elementResults.append({1, 100.0});
 
     const QStringList problems = TAS::ResultAnalyzer::validate(project);
     const QString joined = problems.join(QStringLiteral(";"));
@@ -202,7 +196,6 @@ void TASResultTests::validateDetectsNonFiniteValues()
     const QStringList problems = TAS::ResultAnalyzer::validate(project);
     QVERIFY(problems.join(QStringLiteral(";")).contains(QStringLiteral("不是有效数值")));
 
-    // 非有限值不应被当成极值参与统计。
     const TAS::ResultSummary summary = TAS::ResultAnalyzer::summarize(project);
     QVERIFY(std::isfinite(summary.maxDisplacement));
 }
@@ -223,7 +216,7 @@ void TASResultTests::csvExportContainsBothSections()
     QVERIFY(file.open(QIODevice::ReadOnly));
     const QByteArray data = file.readAll();
 
-    // Excel 中文兼容：UTF-8 BOM。
+    // BOM 是给 Excel 看的，少了它中文表头会变乱码。
     QVERIFY(data.startsWith(QByteArray("\xEF\xBB\xBF")));
 
     const QString text = QString::fromUtf8(data);
@@ -271,7 +264,6 @@ void TASResultTests::jsonRoundTripPreservesValues()
     QVERIFY(std::fabs(nodeResults.at(2).uy - kTheoryUyNode3) < 1e-9);
     QVERIFY(std::fabs(elementResults.at(1).axialForce - kTheoryForceElement2) < 1e-9);
 
-    // 导出文件应带元信息，便于追溯结果来源。
     QFile file(path);
     QVERIFY(file.open(QIODevice::ReadOnly));
     const QJsonDocument document = QJsonDocument::fromJson(file.readAll());
@@ -320,7 +312,6 @@ void TASResultTests::importRejectsWrongFormat()
     QVERIFY(!TAS::ResultFileIO::readFile(path, nodeResults, elementResults, &error));
     QVERIFY(error.contains(QStringLiteral("format")));
 
-    // 非法 JSON 同样要被拦截，且不抛异常。
     QFile broken(dir.filePath(QStringLiteral("broken.tasres")));
     QVERIFY(broken.open(QIODevice::WriteOnly));
     broken.write(QByteArray("{"));
@@ -332,7 +323,6 @@ void TASResultTests::importRejectsWrongFormat()
 
 void TASResultTests::sampleResultFileImportsIntoDraftProject()
 {
-    // 场景：成员5的求解适配层产出 .tasres 后，成员6的结果页面导入到未求解的草案工程。
     TAS::TASProject project;
     QString error;
     QVERIFY2(TAS::TASProject::load(sampleProjectPath(QStringLiteral("sample_three_bar_truss.tasproj")),
@@ -389,7 +379,6 @@ void TASResultTests::pageShowsResultsFromProject()
     QVERIFY(countLabel != nullptr);
     QVERIFY(countLabel->text().contains(QStringLiteral("拉 1")));
 
-    // 表格内容与理论解一致。
     auto* nodeTable = page.findChild<QTableWidget*>(QStringLiteral("resultNodeTable"));
     QVERIFY(nodeTable != nullptr);
     QCOMPARE(nodeTable->item(2, 0)->text(), QStringLiteral("3"));
@@ -400,7 +389,6 @@ void TASResultTests::pageShowsResultsFromProject()
     QCOMPARE(elementTable->item(0, 4)->text(), QStringLiteral("拉"));
     QCOMPARE(elementTable->item(1, 4)->text(), QStringLiteral("压"));
 
-    // 变形图节点数等于模型节点数。
     QVERIFY(page.deformedView() != nullptr);
     QCOMPARE(page.deformedView()->displacedNodes().size(), 3);
 }
@@ -454,7 +442,7 @@ void TASResultTests::pageImportMarksProjectModified()
 
     QVERIFY2(page.importResultFile(path, &error), qPrintable(error));
     QVERIFY(TAS::ResultAnalyzer::hasResults(manager.project()));
-    QVERIFY(manager.isModified()); // 导入结果属于工程数据修改
+    QVERIFY(manager.isModified());
     QCOMPARE(page.nodeTableRowCount(), 3);
     QVERIFY(page.currentProblems().isEmpty());
 }
@@ -492,12 +480,6 @@ void TASResultTests::pageRegisteredInMainWindow()
     QCOMPARE(window.modulePage(TAS::ModuleKeys::Result), page);
 }
 
-/**
- * @brief 生成交付材料用的界面截图。
- *
- * 未设置 TAS_SHOT_DIR 时跳过，保证常规测试不写文件；
- * 生成截图：TAS_SHOT_DIR=Documents/Images TASResultTests.exe captureScreenshotsForDocs
- */
 void TASResultTests::captureScreenshotsForDocs()
 {
     const QString targetDir = qEnvironmentVariable("TAS_SHOT_DIR");

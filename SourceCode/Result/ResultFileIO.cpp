@@ -51,7 +51,6 @@ namespace TAS
             return true;
         }
 
-        /** CSV 字段转义：包含逗号/引号/换行时加引号，内部引号翻倍。 */
         QString csvField(const QString& value)
         {
             if (!value.contains(QLatin1Char(',')) && !value.contains(QLatin1Char('"')) &&
@@ -82,6 +81,7 @@ namespace TAS
 
             if (withBom)
             {
+                // Excel 不认 UTF-8 的猜测，前面不加 BOM 的话中文列名和“拉/压”会变乱码。
                 const QByteArray bom("\xEF\xBB\xBF", 3);
                 if (file.write(bom) != bom.size())
                 {
@@ -141,6 +141,7 @@ namespace TAS
     bool ResultFileIO::fromJson(const QJsonObject& root, QVector<NodeResult>& nodeResults,
                                 QVector<ElementResult>& elementResults, QString* error)
     {
+        // 先认门牌号：format 不对就直接退回去，别硬解析后面的字段。
         if (root.value(QStringLiteral("format")).toString() != QLatin1String(FormatName))
             return setError(error, QStringLiteral("不是有效的 TAS 结果文件：format 字段缺失或不匹配。"));
 

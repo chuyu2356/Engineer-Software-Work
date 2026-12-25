@@ -10,17 +10,13 @@ namespace TAS
 {
     namespace
     {
-        /**
-         * @brief 位移/轴力小于该阈值时视为 0，避免浮点噪声影响拉压分类与着色。
-         */
+        // 轴力小于 1e-9 就当成零杆，不然纯数值噪声也会被算成一堆微小拉压杆。
         constexpr double kZeroTolerance = 1e-9;
-
         bool isFinite(double value)
         {
             return std::isfinite(value);
         }
 
-        /** 按 1/2/5×10^n 取整，得到便于阅读的放大系数。 */
         double roundToNiceNumber(double value)
         {
             if (!(value > 0.0) || !isFinite(value))
@@ -189,6 +185,7 @@ namespace TAS
         return displaced;
     }
 
+    // 放大系数是给眼睛用的。桁架位移常在 1e-4 量级，不放大整张图跟没变形一样。
     double ResultAnalyzer::suggestScale(const TASProject& project)
     {
         if (project.nodes.isEmpty())
@@ -216,11 +213,13 @@ namespace TAS
         if (!(summary.maxDisplacement > 0.0))
             return 1.0;
 
+        // 以对角线的一成为目标，放大后看得清，又不至于把桁架拉得认不出来。
         const double targetRatio = 0.1;
         const double raw = targetRatio * diagonal / summary.maxDisplacement;
         if (!isFinite(raw))
             return 1.0;
 
+        // 取整成 1/2/5×10ⁿ，界面上就别出现 1837 这种数字了。
         const double nice = roundToNiceNumber(raw);
         return std::min(std::max(nice, 1e-3), 1e6);
     }

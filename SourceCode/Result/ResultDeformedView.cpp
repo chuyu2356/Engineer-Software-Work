@@ -22,7 +22,6 @@ namespace TAS
 
         constexpr double kForceTolerance = 1e-9;
 
-        /** 模型坐标（y 向上）→ 屏幕坐标（y 向下）。 */
         QPointF mapToScreen(const QPointF& model, const QRectF& target, const QRectF& bounds, double factor)
         {
             const double x = target.left() + (model.x() - bounds.left()) * factor;
@@ -111,13 +110,11 @@ namespace TAS
             return;
         }
 
-        // 绘图区域：底部留出图例空间。
         const double legendHeight = 34.0;
         QRectF plot = canvas.adjusted(24, 20, -24, -legendHeight);
         if (plot.width() <= 10.0 || plot.height() <= 10.0)
             return;
 
-        // 计算未变形与变形后的外包框。
         double minX = m_project.nodes.first().x;
         double maxX = minX;
         double minY = m_project.nodes.first().y;
@@ -150,9 +147,9 @@ namespace TAS
 
         const double factor = std::min(plot.width() / bounds.width(), plot.height() / bounds.height());
 
-        // 按比例缩放后居中，避免模型贴在画布左下角。
         const double contentWidth = bounds.width() * factor;
         const double contentHeight = bounds.height() * factor;
+        // 算完缩放要减掉多余空间再画，否则模型会贴着画布左下角，右边和下边空一大片。
         const QRectF drawRect(plot.left() + (plot.width() - contentWidth) / 2.0,
                               plot.top() + (plot.height() - contentHeight) / 2.0,
                               contentWidth, contentHeight);
@@ -164,7 +161,6 @@ namespace TAS
             screenNodes.insert(node.id, mapToScreen(QPointF(node.xDeformed, node.yDeformed), drawRect, bounds, factor));
         }
 
-        // 未变形轮廓（灰色虚线）。
         if (m_showUndeformed)
         {
             painter.setPen(QPen(kUndeformedColor, 1.2, Qt::DashLine));
@@ -184,7 +180,6 @@ namespace TAS
             }
         }
 
-        // 变形轮廓（按轴力着色）。
         for (const Element& element : m_project.elements)
         {
             const auto it1 = screenNodes.constFind(element.node1);
@@ -207,7 +202,6 @@ namespace TAS
             painter.drawLine(it1.value(), it2.value());
         }
 
-        // 节点与编号。
         painter.setBrush(QColor(255, 255, 255));
         for (const DisplacedNode& node : m_nodes)
         {
@@ -217,7 +211,7 @@ namespace TAS
 
             if (m_showNodeIds)
             {
-                // 节点编号加浅色底衬，避免与杆件线条重叠后看不清。
+                // 编号直接压在杆件线上会看不清，先垫一块半透明白底再写字。
                 const QFontMetrics metrics(painter.font());
                 const QString label = QString::number(node.id);
                 const QRectF textRect(point.x() + 5.0, point.y() - 18.0,
@@ -232,7 +226,6 @@ namespace TAS
             }
         }
 
-        // 图例与放大系数说明。
         const QRectF legendRect(canvas.left() + 24, canvas.bottom() - legendHeight + 6,
                                 canvas.width() - 48, legendHeight - 10);
         painter.setPen(QColor(90, 90, 90));
