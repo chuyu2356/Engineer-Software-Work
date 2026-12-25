@@ -97,7 +97,7 @@ dist\TAS\TASApp.exe Models\sample_three_bar_truss.tasproj
 | [标准算例说明](TestCases/Solver/standard_three_bar_truss/README.md) | 三杆桁架理论解、OpenRadioss 结果和对比方法 |
 | [V1.0 发布说明](Version_V1.0/README.md) | V1.0 范围、验证基线和已知问题 |
 | [V2.0 发布说明](Version_V2.0/README.md) | V2.0 改进内容、验证结果和遗留说明 |
-| [组间交叉测试记录](Documents/Tests/组间交叉测试记录.md) | 外部小组测试成员委托执行，覆盖重建、自动测试、应用启动、真实求解和数值复核；身份/签名待本人补填 |
+| [组间交叉测试记录](Documents/Tests/组间交叉测试记录.md) | 4组测试，覆盖重建、自动测试、应用启动、真实求解和数值复核 |
 
 ## 📄 许可证
 
