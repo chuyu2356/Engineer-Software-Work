@@ -2,7 +2,7 @@
 
 > 基于 FastCAE 与 OpenRadioss 的二维线弹性桁架建模、求解与结果分析桌面软件。
 
-![版本](https://img.shields.io/badge/version-v2.0-blue)
+![版本](https://img.shields.io/badge/version-v2.0.1-blue)
 ![构建](https://img.shields.io/badge/build-passing-brightgreen)
 ![测试](https://img.shields.io/badge/CTest-12%2F12-brightgreen)
 ![平台](https://img.shields.io/badge/platform-Windows%20x64-lightgrey)
@@ -96,7 +96,7 @@ dist\TAS\TASApp.exe Models\sample_three_bar_truss.tasproj
 | [输入校验与日志设计](Documents/06_输入校验与日志基础设计.md) | 校验问题码、错误转换和日志契约 |
 | [标准算例说明](TestCases/Solver/standard_three_bar_truss/README.md) | 三杆桁架理论解、OpenRadioss 结果和对比方法 |
 | [V1.0 发布说明](Version_V1.0/README.md) | V1.0 范围、验证基线和已知问题 |
-| [V2.0 发布说明](Version_V2.0/README.md) | V2.0 改进内容、验证结果和遗留说明 |
+| [V2.0 最终发布说明](Version_V2.0/README.md) | `v2.0`初始版本、`v2.0.1`最终维护标签、发布后修复和最终回归 |
 | [组间交叉测试记录](Documents/Tests/组间交叉测试记录.md) | 4组测试，覆盖重建、自动测试、应用启动、真实求解和数值复核 |
 
 ## 📄 许可证

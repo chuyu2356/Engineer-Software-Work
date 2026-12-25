@@ -1,0 +1,9 @@
+********* Start testing of TASSolverTests *********
+Config: Using QtTest library 5.15.19, Qt 5.15.19 (x86_64-little_endian-llp64 shared (dynamic) release build; by GCC 16.2.0), windows 11
+PASS   : TASSolverTests::initTestCase()
+QINFO  : TASSolverTests::realSolverIfAvailable() TAS real solver case m-N-Pa node2.ux 6.66739e-05 node3.ux 3.33373e-05 node3.uy -0.000152422 result "C:/Users/lenovo/Documents/Codex/2026-12-21/https-github-com-chuyu2356-engineer-software/work/v201-real/m-N-Pa/tas_results_m.tasres"
+QINFO  : TASSolverTests::realSolverIfAvailable() TAS real solver case mm-N-MPa node2.ux 0.0666739 node3.ux 0.0333373 node3.uy -0.152422 result "C:/Users/lenovo/Documents/Codex/2026-12-21/https-github-com-chuyu2356-engineer-software/work/v201-real/mm-N-MPa/tas_results_mm.tasres"
+PASS   : TASSolverTests::realSolverIfAvailable()
+PASS   : TASSolverTests::cleanupTestCase()
+Totals: 3 passed, 0 failed, 0 skipped, 0 blacklisted, 1153ms
+********* Finished testing of TASSolverTests *********

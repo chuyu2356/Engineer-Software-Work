@@ -6,6 +6,7 @@
 | 被测版本 | TAS V2.0 |
 | V1.0 基线 | `c943906` / `v1.0` |
 | V2.0 修复提交 | `f87f559`（`fix(model): 清理 Qt 已弃用拆分接口`） |
+| 最终维护标签 | `v2.0.1`（代码基线 `main@11d2928`） |
 | 测试日期 | 2026-12-24 |
 | 执行/记录 | 成员7（Codex 辅助构建、自动测试、真实求解器回归） |
 
@@ -66,3 +67,24 @@ Totals: 3 passed, 0 failed, 0 skipped
 4组完成的[组间交叉测试](组间交叉测试记录.md)对当前主线复核通过。
 
 **结论：TAS V2.0 测试与回归通过，可发布为 `v2.0`；4组交叉测试记录已归档。**
+
+## 5. V2.0.1 最终维护回归
+
+`v2.0` 标签之后主线又合入空荷载工况保护、OpenRadioss 子进程独立 `TEMP/TMP`、测试和文档改动。为让最终交付标签覆盖这些提交，保留旧 `v2.0` 不变，在当前 `main@11d2928` 上执行最终回归并发布 `v2.0.1`：
+
+| 指标 | 最终回归结果 |
+|---|---:|
+| 从空目录构建步骤 | 108 |
+| 编译错误 | 0 |
+| 编译警告 | 0 |
+| CTest | 12/12 passed |
+| 真实 OpenRadioss m-N-Pa/mm-N-MPa | 3 passed、0 failed、0 skipped |
+| 最大理论误差 | 约 0.012% |
+
+原始证据：
+
+- `DevelopmentRecord/TestLogs/V2.0.1_final_build_summary.log`
+- `DevelopmentRecord/TestLogs/V2.0.1_final_ctest.log`
+- `DevelopmentRecord/TestLogs/V2.0.1_final_real_solver.log`
+
+**最终结论：`v2.0.1` 作为 V2 最终维护标签，测试与真实求解回归通过。**
